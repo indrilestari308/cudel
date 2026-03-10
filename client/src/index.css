@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'Pacifico', cursive;
+    --font-body: 'Nunito', sans-serif;
+
+    /* Soft Pastel Pink Theme */
+    --background: 340 100% 97%; /* Very light pink */
+    --foreground: 340 60% 20%; /* Dark maroon/pink */
+    
+    --card: 340 50% 99%;
+    --card-foreground: 340 60% 20%;
+    
+    --popover: 340 50% 99%;
+    --popover-foreground: 340 60% 20%;
+    
+    --primary: 338 80% 60%; /* Cute vibrant pink */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 340 50% 90%; /* Soft secondary pink */
+    --secondary-foreground: 340 70% 30%;
+    
+    --muted: 340 30% 92%;
+    --muted-foreground: 340 40% 50%;
+    
+    --accent: 350 80% 65%; /* Watermelon/reddish accent */
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 340 30% 85%;
+    --input: 340 30% 85%;
+    --ring: 338 80% 60%;
+
+    --radius: 1.5rem;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    font-family: var(--font-body);
+    /* Soft pattern background overlay */
+    background-image: radial-gradient(hsl(var(--primary) / 0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-wide text-primary;
+  }
+}
+
+/* Custom scrollbar for cuteness */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.4);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.6);
+}
